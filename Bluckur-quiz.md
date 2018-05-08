@@ -9,7 +9,8 @@ RG1 | GET | /getQuestion | Een GET request om een vraag op te halen met multiple
 RG2 | GET | /getQuestions/10 | Een GET request om meerdere vragen op te halen met multiple choice antwoorden en het gewicht van de vraag.
 RP1 | POST | isAnswerCorrect/{questionid}/{answer}/{publickey} | Een POST request om een vraag met een gekozen antwoord naartoe te sturen.
 
-RG1
+**RG1**
+
 RG1 maakt gebruik van een GET request, de JSON die teruggestuurd wordt ziet er als volgt uit.
 De mogelijke antwoorden worden geïdentificeerd op basis van volgorde. Zo kan antwoord “a” in het voorbeeld geselecteerd worden met de waarde 0 en “b” met de waarde 1.
 ```json
@@ -26,7 +27,8 @@ De mogelijke antwoorden worden geïdentificeerd op basis van volgorde. Zo kan an
 }
 ```
 
-RG2
+**RG2**
+
 RG2 is een GET request waarmee meerdere vragen opgehaald kunnen worden. Zo kunnen vragen makkelijker gecached worden.
 ```json
 {
@@ -53,12 +55,15 @@ RG2 is een GET request waarmee meerdere vragen opgehaald kunnen worden. Zo kunne
 }
 ```
 
-RP1
+**RP1**
+
 RP1 maakt gebruik van een POST request om antwoorden te controleren.
 In de URL staat het nummer van de vraag, samen met het gekozen antwoord. De public key van de gebruiker wordt gebruikt om de gebruiker te belonen als het antwoord juist is.
 
 POST
-```json{}```
+```json
+{}
+```
 
 Bij het controleren van het antwoord dient de server bij te houden of de vraag al gecontroleerd is, zodat niet gegokt kan worden met ieder antwoord.
 In het antwoord wordt het juiste antwoord teruggestuurd. Zo kan bij foute antwoorden het antwoord getoond kan worden. Indien het antwoord juist is wordt er een versleutelde transactie meegeleverd dat gebruikt kan worden om de beloning te claimen. De gebruiker dient deze zelf op de blockchain te plaatsen.
